@@ -9,7 +9,7 @@ COPY public public
 COPY site site
 RUN python build.py
 
-FROM nginx:1.30-alpine@sha256:970364228b1e4f932abc22d321932816782cca8a20b85a77552a7cfe9acfb3b5
+FROM nginx:1.31-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY contact.env /etc/beidwerk/contact.env
 COPY --chmod=755 docker-entrypoint.d/40-beidwerk-contact.sh docker-entrypoint.d/50-beidwerk-media.sh /docker-entrypoint.d/
